@@ -40,7 +40,7 @@ function JokeApp() {
     <main className="page">
       <section className="joke-card" aria-labelledby="page-title">
         <p className="eyebrow">A little laugh, on demand</p>
-        <h1 id="page-title">XFetch Joke</h1>
+        <h1 id="page-title">Random Joke</h1>
         <p className="intro">Need a laugh? Fetch a joke!</p>
 
         <button
@@ -49,7 +49,7 @@ function JokeApp() {
           onClick={fetchJoke}
           disabled={isLoading}
         >
-          {isLoading ? "Fetching..." : "Fetch Joke"}
+          {isLoading ? "Fetching..." : "Fetch joke"}
         </button>
 
         <div className="result" aria-live="polite" aria-atomic="true">
