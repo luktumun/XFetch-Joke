@@ -49,7 +49,7 @@ function JokeApp() {
           onClick={fetchJoke}
           disabled={isLoading}
         >
-          {isLoading ? "Fetching..." : error ? "Try again" : "Fetch joke"}
+          {error ? "Try again" : "Fetch joke"}
         </button>
 
         <div className="result" aria-live="polite" aria-atomic="true">
