@@ -1,9 +1,9 @@
-import { useState } from "react";
+import React, { useState } from "react";
 
 const JOKE_API_URL = "https://official-joke-api.appspot.com/random_joke";
 const ERROR_MESSAGE = "Failed to fetch joke. Please try again.";
 
-function App() {
+function JokeApp() {
   const [joke, setJoke] = useState(null);
   const [isLoading, setIsLoading] = useState(false);
   const [error, setError] = useState("");
@@ -80,4 +80,4 @@ function App() {
   );
 }
 
-export default App;
+export default JokeApp;
