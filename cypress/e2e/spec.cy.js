@@ -1,0 +1,64 @@
+describe("Fetch Joke App", () => {
+  const url = "https://x-fetch-joke-virid.vercel.app/";
+  const jokeUrl = "https://official-joke-api.appspot.com/random_joke";
+
+  beforeEach(() => {
+    cy.visit(url);
+  });
+
+  it("loads the page and shows heading & button", () => {
+    cy.contains("h1", "Random Joke").should("be.visible");
+    cy.contains("button", "Fetch joke")
+      .should("be.visible")
+      .and("not.be.disabled");
+    cy.contains("Click the button to fetch a fresh one.").should("be.visible");
+  });
+
+  it("fetches and displays a joke (stubbed API)", () => {
+    cy.intercept("GET", jokeUrl, {
+      statusCode: 200,
+      body: {
+        id: 123,
+        type: "general",
+        setup: "Why do programmers prefer dark mode?",
+        punchline: "Because light attracts bugs!",
+      },
+    }).as("getJoke");
+
+    cy.contains("button", "Fetch joke").click();
+    cy.wait("@getJoke");
+
+    cy.contains("Why do programmers prefer dark mode?").should("be.visible");
+    cy.contains("Because light attracts bugs!").should("be.visible");
+  });
+
+  it("disables button during loading and re-enables after", () => {
+    cy.intercept("GET", jokeUrl, {
+      delay: 800,
+      statusCode: 200,
+      body: {
+        id: 7,
+        type: "general",
+        setup: "Mock setup",
+        punchline: "Mock punchline",
+      },
+    }).as("getJokeSlow");
+
+    cy.contains("button", "Fetch joke").click().should("be.disabled");
+    cy.contains("button", "Fetching...").should("exist");
+    cy.wait("@getJokeSlow");
+    cy.contains("button", "Fetch joke").should("not.be.disabled");
+  });
+
+  it("shows error and allows retry", () => {
+    cy.intercept("GET", jokeUrl, {
+      statusCode: 500,
+      body: {},
+    }).as("getJokeFail");
+
+    cy.contains("button", "Fetch joke").click();
+    cy.wait("@getJokeFail");
+    cy.contains("Could not fetch a joke. Try again.").should("be.visible");
+    cy.contains("button", "Try again").should("be.visible");
+  });
+});
