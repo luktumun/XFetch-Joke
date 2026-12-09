@@ -1,6 +1,6 @@
 describe("Fetch Joke App", () => {
   const url = "https://x-fetch-joke-virid.vercel.app/";
-  const jokeUrl = "https://official-joke-api.appspot.com/random_joke";
+  const jokeUrl = "https://v2.jokeapi.dev/joke/Any?type=single";
 
   beforeEach(() => {
     cy.visit(url);
@@ -18,18 +18,19 @@ describe("Fetch Joke App", () => {
     cy.intercept("GET", jokeUrl, {
       statusCode: 200,
       body: {
-        id: 123,
-        type: "general",
-        setup: "Why do programmers prefer dark mode?",
-        punchline: "Because light attracts bugs!",
+        error: false,
+        category: "Misc",
+        type: "single",
+        joke: "Why do programmers prefer dark mode? Because light attracts bugs!",
       },
     }).as("getJoke");
 
     cy.contains("button", "Fetch joke").click();
     cy.wait("@getJoke");
 
-    cy.contains("Why do programmers prefer dark mode?").should("be.visible");
-    cy.contains("Because light attracts bugs!").should("be.visible");
+    cy.contains(
+      "Why do programmers prefer dark mode? Because light attracts bugs!",
+    ).should("be.visible");
   });
 
   it("disables button during loading and re-enables after", () => {
@@ -37,10 +38,10 @@ describe("Fetch Joke App", () => {
       delay: 800,
       statusCode: 200,
       body: {
-        id: 7,
-        type: "general",
-        setup: "Mock setup",
-        punchline: "Mock punchline",
+        error: false,
+        category: "Misc",
+        type: "single",
+        joke: "Mock single joke",
       },
     }).as("getJokeSlow");
 
@@ -53,7 +54,7 @@ describe("Fetch Joke App", () => {
   it("shows error and allows retry", () => {
     cy.intercept("GET", jokeUrl, {
       statusCode: 500,
-      body: {},
+      body: { error: true },
     }).as("getJokeFail");
 
     cy.contains("button", "Fetch joke").click();

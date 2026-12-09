@@ -1,6 +1,6 @@
 import React, { useState } from "react";
 
-const JOKE_API_URL = "https://official-joke-api.appspot.com/random_joke";
+const JOKE_API_URL = "https://v2.jokeapi.dev/joke/Any?type=single";
 const ERROR_MESSAGE = "Could not fetch a joke. Try again.";
 
 function JokeApp() {
@@ -21,13 +21,14 @@ function JokeApp() {
 
       const result = await response.json();
       if (
-        typeof result.setup !== "string" ||
-        typeof result.punchline !== "string"
+        result.error === true ||
+        typeof result.joke !== "string" ||
+        result.joke.trim() === ""
       ) {
         throw new Error("The joke response was incomplete");
       }
 
-      setJoke({ setup: result.setup, punchline: result.punchline });
+      setJoke(result.joke);
     } catch (requestError) {
       console.error("Unable to fetch a joke:", requestError);
       setError(ERROR_MESSAGE);
@@ -62,12 +63,8 @@ function JokeApp() {
           {joke && (
             <div className="joke-content">
               <div className="joke-part">
-                <h2>Setup</h2>
-                <p>{joke.setup}</p>
-              </div>
-              <div className="joke-part punchline">
-                <h2>Punchline</h2>
-                <p>{joke.punchline}</p>
+                <h2>Joke</h2>
+                <p>{joke}</p>
               </div>
             </div>
           )}
