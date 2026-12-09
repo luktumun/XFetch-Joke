@@ -1,7 +1,7 @@
 import React, { useState } from "react";
 
 const JOKE_API_URL = "https://official-joke-api.appspot.com/random_joke";
-const ERROR_MESSAGE = "Failed to fetch joke. Please try again.";
+const ERROR_MESSAGE = "Could not fetch a joke. Try again.";
 
 function JokeApp() {
   const [joke, setJoke] = useState(null);
@@ -41,7 +41,7 @@ function JokeApp() {
       <section className="joke-card" aria-labelledby="page-title">
         <p className="eyebrow">A little laugh, on demand</p>
         <h1 id="page-title">Random Joke</h1>
-        <p className="intro">Need a laugh? Fetch a joke!</p>
+        <p className="intro">Click the button to fetch a fresh one.</p>
 
         <button
           className="fetch-button"
